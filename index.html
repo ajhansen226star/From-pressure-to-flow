@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12100e">
+  <meta name="description" content="Make free fan picks and follow the live leaderboard for Adam Hansen versus Xavier Brown.">
+  <title>Boneless Wing Showdown</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="#picks" aria-label="Wing Showdown picks">
+        <span class="brand-icon" aria-hidden="true">W</span>
+        <span>WING SHOWDOWN</span>
+      </a>
+      <div class="connection" id="connection" role="status" data-status="loading"><span class="connection-dot"></span><span id="connection-label">Connecting</span></div>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="hero" aria-labelledby="showdown-title">
+      <div class="hero-content">
+        <p class="matchup">ADAM HANSEN <span>VS</span> XAVIER BROWN</p>
+        <h1 id="showdown-title">Boneless Wing <em>Showdown</em></h1>
+        <p class="hero-caption">Free fan picks for bragging rights.</p>
+      </div>
+    </section>
+
+    <div class="tab-row">
+      <div class="tabs" role="tablist" aria-label="Showdown views">
+        <button type="button" id="picks-tab" role="tab" aria-controls="picks" aria-selected="true" data-tab="picks">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14M8 5v14"/></svg>Picks
+        </button>
+        <button type="button" id="leaderboard-tab" role="tab" aria-controls="leaderboard" aria-selected="false" tabindex="-1" data-tab="leaderboard">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19h14M7 16v-4m5 4V8m5 8V5"/></svg>Leaderboard
+        </button>
+      </div>
+      <div class="counter" id="counter">0 of 7 picked</div>
+    </div>
+
+    <p id="problem" class="problem" role="alert" hidden></p>
+    <section id="picks" role="tabpanel" aria-labelledby="picks-tab">
+      <div class="section-head">
+        <h2>Make your picks</h2>
+        <p>Tap to pick. Tap again to clear.</p>
+      </div>
+      <div class="pick-grid" id="pick-grid"></div>
+      <p class="helper">Picks use the opening numbers. The crowd lines move as fans vote.</p>
+    </section>
+
+    <section id="leaderboard" role="tabpanel" aria-labelledby="leaderboard-tab" hidden>
+      <div class="section-head">
+        <h2>Live leaderboard</h2>
+        <p>Crowd favorites and updated lines.</p>
+      </div>
+      <div class="leader-feature" id="leader-feature"></div>
+      <div class="chart" id="chart"></div>
+      <p class="helper">Crowd percentages are the share of fan picks. More support for Over or Under moves the crowd line in that direction.</p>
+    </section>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+    <noscript><p class="problem">Turn on JavaScript to load the live board and make picks.</p></noscript>
+  </main>
+
+  <footer class="frame footer">
+    <span>BONELESS WING SHOWDOWN</span><span>Adam Hansen vs. Xavier Brown</span>
+  </footer>
+</body>
+</html>
