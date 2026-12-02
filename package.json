@@ -1,0 +1,12 @@
+{
+  "name": "boneless-wing-showdown",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A shared fan prediction board for Adam Hansen vs. Xavier Brown.",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}
